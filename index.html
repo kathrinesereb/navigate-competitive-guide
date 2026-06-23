@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigate Competitive Positioning Guide — mPulse</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --mpulse-blue: #009ED9;
+    --mpulse-dark: #005E8C;
+    --mpulse-gold: #FABE83;
+    --mpulse-charcoal: #565D6B;
+    --mpulse-light: #F0F1F2;
+    --text-primary: #1a1e27;
+    --text-secondary: #565D6B;
+    --text-muted: #8A9099;
+    --border: #e2e5ea;
+    --border-hover: #c8cdd6;
+    --surface: #ffffff;
+    --surface-alt: #F8F9FA;
+    --surface-hover: #F0F7FC;
+    --strong-green: #2E7D32;
+    --strong-bg: #E8F5E9;
+    --adequate-color: #1565C0;
+    --adequate-bg: #E3F2FD;
+    --weak-color: #E65100;
+    --weak-bg: #FFF3E0;
+    --absent-color: #B71C1C;
+    --absent-bg: #FFEBEE;
+    --win-color: #1B5E20;
+    --win-bg: #F1F8E9;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--surface-alt);
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  .topbar {
+    background: var(--mpulse-dark);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-logo {
+    width: 28px;
+    height: 28px;
+    background: var(--mpulse-blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .topbar-logo svg { width: 16px; height: 16px; fill: white; }
+  .topbar-title {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .topbar-subtitle {
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+  }
+  .topbar-meta {
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+  .sidebar-section {
+    padding: 0 1rem 1rem;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 0.75rem;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: background 0.15s;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+  }
+  .sidebar-item:hover { background: var(--surface-hover); color: var(--mpulse-dark); }
+  .sidebar-item.active { background: #E3F5FC; color: var(--mpulse-dark); font-weight: 500; }
+  .sidebar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-portals { background: var(--mpulse-blue); }
+  .dot-enroll { background: var(--mpulse-gold); border: 1px solid #e0a05a; }
+
+  .sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.75rem 1rem;
+  }
+
+  /* MAIN */
+  .main {
+    padding: 2rem 2.5rem;
+    max-width: 900px;
+  }
+
+  /* HEADER CARD */
+  .hero-card {
+    background: linear-gradient(135deg, var(--mpulse-dark) 0%, #007aad 100%);
+    border-radius: 14px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .hero-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 640px;
+  }
+  .hero-pills {
+    display: flex;
+    gap: 8px;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.visible { display: block; }
+
+  /* SECTION TITLE */
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .icon-portals { background: #E3F5FC; color: var(--mpulse-blue); }
+  .icon-enroll { background: #FFF8EE; color: #c07820; }
+  .icon-matrix { background: #E8F5E9; color: #2E7D32; }
+  .icon-strategy { background: #EDE7F6; color: #512DA8; }
+  .section-title { font-size: 20px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+  .section-subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 3px; }
+
+  /* COMPETITOR CARD */
+  .competitor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+  .comp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .comp-header:hover { background: var(--surface-hover); }
+  .comp-header-left { display: flex; align-items: center; gap: 14px; }
+  .comp-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .comp-name { font-size: 15px; font-weight: 600; }
+  .comp-tagline { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+  .comp-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-right: 10px;
+  }
+  .badge-portal { background: #E3F5FC; color: #005E8C; }
+  .badge-enroll { background: #FFF8EE; color: #c07820; }
+  .badge-both { background: #EDE7F6; color: #512DA8; }
+  .comp-chevron {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+  .comp-chevron.open { transform: rotate(180deg); }
+
+  .comp-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .comp-body.open { display: block; }
+
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+
+  .comp-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .label-strong { color: #2E7D32; }
+  .label-weak { color: #C62828; }
+  .label-win { color: #1565C0; }
+
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    padding: 4px 0 4px 18px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .bullet-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+
+  .win-box {
+    background: #F0F7FF;
+    border: 1px solid #B8D8F4;
+    border-left: 3px solid var(--mpulse-blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.25rem;
+  }
+  .win-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mpulse-dark);
+    margin-bottom: 0.5rem;
+  }
+  .win-box p {
+    font-size: 13.5px;
+    color: #1a3a55;
+    line-height: 1.65;
+  }
+
+  .overview-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .overview-chip {
+    font-size: 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    color: var(--text-secondary);
+  }
+  .overview-chip strong { color: var(--text-primary); font-weight: 500; }
+
+  /* COMPARISON TABLE */
+  .comp-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    background: var(--surface-alt);
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  thead th:first-child { color: var(--text-primary); }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #FAFBFC; }
+  tbody td:first-child { color: var(--text-primary); font-weight: 500; font-size: 12.5px; }
+
+  .rating {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .r-strong { background: var(--strong-bg); color: var(--strong-green); }
+  .r-adequate { background: var(--adequate-bg); color: var(--adequate-color); }
+  .r-weak { background: var(--weak-bg); color: var(--weak-color); }
+  .r-absent { background: var(--absent-bg); color: var(--absent-color); }
+  .r-navigate { background: #005E8C; color: white; }
+
+  /* STRATEGY PANEL */
+  .strategy-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .strategy-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.5rem; }
+  .strategy-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+  .buyer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .pos-statement {
+    background: #F0F7FF;
+    border: 1px solid #c5dff5;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .pos-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mpulse-blue);
+    margin-bottom: 0.5rem;
+  }
+  .pos-statement p { font-size: 14px; color: #1a3a55; line-height: 1.7; font-style: italic; }
+
+  .proof-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .proof-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .proof-item-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; color: var(--text-primary); }
+  .proof-item-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* QUICK REF TABLE */
+  .qr-table td, .qr-table th { font-size: 12.5px; }
+  .risk-badge {
+    font-size: 11px;
+    background: #FFF8EE;
+    color: #c07820;
+    border: 1px solid #f5d08a;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .buyer-grid { grid-template-columns: 1fr; }
+    .proof-list { grid-template-columns: 1fr; }
+    .main { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <div>
+      <div class="topbar-title">Navigate Competitive Positioning Guide</div>
+      <div class="topbar-subtitle">mPulse Sales Enablement · Internal Use Only</div>
+    </div>
+  </div>
+  <div class="topbar-meta">June 2026</div>
+</div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-label">Overview</div>
+    <div class="sidebar-section">
+      <button class="sidebar-item active" onclick="show('overview', this)">
+        <span class="sidebar-dot" style="background:#009ED9"></span> Guide Overview
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Navigate Portals</div>
+    <div class="sidebar-section">
+      <button class="sidebar-item" onclick="show('league', this)">
+        <span class="sidebar-dot dot-portals"></span> League
+      </button>
+      <button class="sidebar-item" onclick="show('availity', this)">
+        <span class="sidebar-dot dot-portals"></span> Availity
+      </button>
+      <button class="sidebar-item" onclick="show('bwell', this)">
+        <span class="sidebar-dot dot-portals"></span> b.well Connected Health
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Navigate Enroll</div>
+    <div class="sidebar-section">
+      <button class="sidebar-item" onclick="show('softheon', this)">
+        <span class="sidebar-dot dot-enroll"></span> Softheon
+      </button>
+      <button class="sidebar-item" onclick="show('healthsherpa', this)">
+        <span class="sidebar-dot dot-enroll"></span> HealthSherpa
+      </button>
+      <button class="sidebar-item" onclick="show('mongoose', this)">
+        <span class="sidebar-dot dot-enroll"></span> Mongoose AI
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Analysis</div>
+    <div class="sidebar-section">
+      <button class="sidebar-item" onclick="show('matrix-portals', this)">
+        <span class="sidebar-dot" style="background:#2E7D32"></span> Portals Comparison Matrix
+      </button>
+      <button class="sidebar-item" onclick="show('matrix-enroll', this)">
+        <span class="sidebar-dot" style="background:#2E7D32"></span> Enroll Comparison Matrix
+      </button>
+      <button class="sidebar-item" onclick="show('strategy', this)">
+        <span class="sidebar-dot" style="background:#512DA8"></span> Strategy & Messaging
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <div id="panel-overview" class="panel visible">
+      <div class="hero-card">
+        <div class="hero-eyebrow">Navigate Competitive Intelligence</div>
+        <div class="hero-title">Six competitors. Two product lines.<br>One unified platform advantage.</div>
+        <div class="hero-body">This guide equips mPulse sales, account management, and product marketing teams with positioning intelligence to compete effectively in Navigate Portals and Navigate Enroll deals. Use the sidebar to explore each competitor in depth.</div>
+        <div class="hero-pills">
+          <span class="hero-pill">Navigate Portals</span>
+          <span class="hero-pill">Navigate Enroll</span>
+          <span class="hero-pill">6 Competitors</span>
+          <span class="hero-pill">Internal Use Only</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-icon icon-strategy">📋</div>
+        <div>
+          <div class="section-title">Quick Reference</div>
+          <div class="section-subtitle">All six competitors at a glance</div>
+        </div>
+      </div>
+
+      <div class="comp-table-wrap">
+        <table class="qr-table">
+          <thead>
+            <tr>
+              <th>Competitor</th>
+              <th>Competes With</th>
+              <th>Stage</th>
+              <th>Key Clients</th>
+              <th>Primary Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>League</strong></td>
+              <td><span class="rating r-adequate">Navigate Portals</span></td>
+              <td>$285M+ VC</td>
+              <td>Highmark, SCAN</td>
+              <td><span class="risk-badge">CX platform narrative</span></td>
+            </tr>
+            <tr>
+              <td><strong>Availity</strong></td>
+              <td><span class="rating r-adequate">Navigate Portals</span></td>
+              <td>Plan-owned</td>
+              <td>BCBS affiliates, Clover</td>
+              <td><span class="risk-badge">Entrenched provider network</span></td>
+            </tr>
+            <tr>
+              <td><strong>b.well</strong></td>
+              <td><span class="rating r-adequate">Navigate Portals</span></td>
+              <td>VC-backed, growth</td>
+              <td>Humana (partnership)</td>
+              <td><span class="risk-badge">FHIR/interoperability angle</span></td>
+            </tr>
+            <tr>
+              <td><strong>Softheon</strong></td>
+              <td><span class="rating r-weak">Navigate Enroll</span></td>
+              <td>Private, 25yr history</td>
+              <td>100+ health plans</td>
+              <td><span class="risk-badge">ACA depth + BPaaS</span></td>
+            </tr>
+            <tr>
+              <td><strong>HealthSherpa</strong></td>
+              <td><span class="rating r-weak">Navigate Enroll</span></td>
+              <td>Private</td>
+              <td>35,000+ agents</td>
+              <td><span class="risk-badge">Broker channel lock-in</span></td>
+            </tr>
+            <tr>
+              <td><strong>Mongoose AI</strong></td>
+              <td><span class="rating r-strong" style="background:#EDE7F6;color:#512DA8">Portals + Enroll</span></td>
+              <td>Seed (May 2026)</td>
+              <td>Undisclosed</td>
+              <td><span class="risk-badge">Founder credibility</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:1.5rem; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem 1.5rem;">
+        <div class="win-box-title" style="color:var(--mpulse-dark); margin-bottom:0.75rem;">The unified platform advantage</div>
+        <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.7;">No competitor in this landscape offers member portal, provider portal, AND enrollment and billing under one platform with one vendor relationship. This creates a compounding advantage in data continuity, operational simplicity, and total cost of ownership.</p>
+      </div>
+    </div>
+
+    <!-- LEAGUE -->
+    <div id="panel-league" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-portals" style="font-size:18px; font-weight:700;">Le</div>
+        <div>
+          <div class="section-title">League</div>
+          <div class="section-subtitle">Member Portal Competitor · $285M+ VC-backed · Toronto, ON</div>
+        </div>
+      </div>
+
+      <div class="overview-row">
+        <span class="overview-chip"><strong>Founded:</strong> 2014</span>
+        <span class="overview-chip"><strong>Members:</strong> 40M+ under contract</span>
+        <span class="overview-chip"><strong>Clients:</strong> Highmark, SCAN, Santa Clara FHP</span>
+        <span class="overview-chip"><strong>LOBs:</strong> Commercial, MA, Medicaid</span>
+      </div>
+
+      <div style="background:#F8F9FF; border:1px solid #e0e4f8; border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.25rem; font-size:13.5px; color:#3a3a6a; line-height:1.65;">
+        <strong style="color:#1a1a4a;">How League positions itself:</strong> The "healthcare consumer experience platform" — not a portal vendor. Markets around behavioral science, AI-driven personalization (AI Health Actions, Benefits AI Guide), and next-best-action engagement. Core claim: transform passive portal sessions into proactive health engagement.
+      </div>
+
+      <div class="comp-grid">
+        <div>
+          <div class="comp-section-label label-strong">Where League is strong</div>
+          <ul class="bullet-list">
+            <li>Consumer UX and mobile-first design — visually polished, brand-recognized interfaces</li>
+            <li>AI personalization roadmap — 80 petabytes of data analyzed in 2024; credible AI roadmap</li>
+            <li>Payer brand recognition — cited by analysts as a CX platform leader</li>
+            <li>Platform extensibility — Partner Network and SDK for third-party digital health apps</li>
+          </ul>
+        </div>
+        <div>
+          <div class="comp-section-label label-weak">Where League is weak</div>
+          <ul class="bullet-list">
+            <li>Cost and complexity — overengineered for smaller regional plans</li>
+            <li>Provider portal depth — focus is squarely on member experience</li>
+            <li>No enrollment integration — plans must stitch together multiple vendors</li>
+            <li>Build platform model — longer time-to-value, ongoing build dependency</li>
+            <li>AI delivery track record — aggressive positioning, but no demonstrated health plan deployments at scale</li>
+            <li>VC-dependent — $285M+ raised, profitability not disclosed</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win-box">
+        <div class="win-box-title">How to win against League</div>
+        <p>Lead with mPulse's combined value of portal plus engagement. League sells a CX platform; mPulse sells an integrated outcome. Navigate Portals is pre-integrated with mPulse's outreach, messaging, and analytics — the engagement layer League's customers must separately source or build. Press on AI delivery track record: League has marketed AI-driven engagement for years, but there is no demonstrated history of health plans successfully deploying these capabilities at scale. For prospects sensitive to vendor stability, highlight mPulse's operational readiness and payer-exclusive pedigree.</p>
+      </div>
+    </div>
+
+    <!-- AVAILITY -->
+    <div id="panel-availity" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-portals" style="font-size:18px; font-weight:700;">Av</div>
+        <div>
+          <div class="section-title">Availity</div>
+          <div class="section-subtitle">Provider Portal Competitor · Plan-owned consortium · National</div>
+        </div>
+      </div>
+
+      <div class="overview-row">
+        <span class="overview-chip"><strong>Scale:</strong> 13B+ transactions/yr</span>
+        <span class="overview-chip"><strong>Providers:</strong> 3M+ credentialed</span>
+        <span class="overview-chip"><strong>Plan reach:</strong> 95%+ of health plans</span>
+        <span class="overview-chip"><strong>Clients:</strong> BCBS affiliates, Clover, Healthfirst</span>
+      </div>
+
+      <div style="background:#F8F9FF; border:1px solid #e0e4f8; border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.25rem; font-size:13.5px; color:#3a3a6a; line-height:1.65;">
+        <strong style="color:#1a1a4a;">How Availity positions itself:</strong> Network scale and neutrality. Providers already use Availity — deploying Essentials reduces training burden and accelerates adoption. Increasingly positioning as AI-enabled workflow platform with FHIR-based data exchange for prior auth and clinical workflows.
+      </div>
+
+      <div class="comp-grid">
+        <div>
+          <div class="comp-section-label label-strong">Where Availity is strong</div>
+          <ul class="bullet-list">
+            <li>Unmatched provider network reach — 3M+ credentialed providers already on platform</li>
+            <li>Multi-payer consistency — one login across health plans, voluntary adoption</li>
+            <li>Transaction processing infrastructure — eligibility, claims, remittance at national scale</li>
+            <li>Co-development model — features rolled out across all plans, distributed cost</li>
+            <li>Provider training and support — built-in learning center, on-demand tutorials</li>
+          </ul>
+        </div>
+        <div>
+          <div class="comp-section-label label-weak">Where Availity is weak</div>
+          <ul class="bullet-list">
+            <li>Not health-plan-branded — Availity Essentials is a shared multi-payer environment</li>
+            <li>No member-side integration — plans still need a separate member portal</li>
+            <li>Less configurable — serving hundreds of plans limits plan-specific customization</li>
+            <li>Not a unified portal suite — competes only on provider side</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win-box">
+        <div class="win-box-title">How to win against Availity</div>
+        <p>Availity wins on provider reach; Navigate Portals wins on health plan ownership and integration. The key question: do you want to own your provider relationship digitally, or outsource it to a shared network? Navigate Portals gives a health plan a branded provider experience, plan-specific workflows, and integration with the member-side portal and engagement data. Where Availity is entrenched, position Navigate as the plan's branded front door for strategic relationships (high-value groups, ACOs, value-based partners) while acknowledging Availity handles commoditized transactions. The narrative is complementarity or gradual replacement, not head-to-head displacement in year one.</p>
+      </div>
+    </div>
+
+    <!-- B.WELL -->
+    <div id="panel-bwell" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-portals" style="font-size:18px; font-weight:700;">bw</div>
+        <div>
+          <div class="section-title">b.well Connected Health</div>
+          <div class="section-subtitle">Member + Provider Portal Competitor · VC-backed · Baltimore, MD</div>
+        </div>
+      </div>
+
+      <div class="overview-row">
+        <span class="overview-chip"><strong>Provider connections:</strong> 2.2M</span>
+        <span class="overview-chip"><strong>Plan connections:</strong> 300+</span>
+        <span class="overview-chip"><strong>Partners:</strong> Humana, Noom, Welldoc</span>
+        <span class="overview-chip"><strong>Regulatory:</strong> CMS-Aligned Network (2025)</span>
+      </div>
+
+      <div style="background:#F8F9FF; border:1px solid #e0e4f8; border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.25rem; font-size:13.5px; color:#3a3a6a; line-height:1.65;">
+        <strong style="color:#1a1a4a;">How b.well positions itself:</strong> Data richness and interoperability infrastructure. Core message: health plans are building on fragmented data — b.well provides the unified FHIR-based foundation that makes personalization and proactive engagement actually possible. Coined "portalitis" — the problem of members navigating dozens of disconnected portals.
+      </div>
+
+      <div class="comp-grid">
+        <div>
+          <div class="comp-section-label label-strong">Where b.well is strong</div>
+          <ul class="bullet-list">
+            <li>FHIR-native architecture — built from the ground up, genuine technical advantage for CMS compliance</li>
+            <li>Data network depth — 2.2M providers, 300+ plans, HIEs, TEFCA/QHINs</li>
+            <li>Digital quality measures (dQMs) — health.quality product targets 2027 CMS/NCQA dQM mandate</li>
+            <li>SDK-first extensibility — Web, iOS, Android, API SDKs for composable integration</li>
+            <li>CMS alignment narrative — strong credibility with forward-looking health plan CTOs</li>
+          </ul>
+        </div>
+        <div>
+          <div class="comp-section-label label-weak">Where b.well is weak</div>
+          <ul class="bullet-list">
+            <li>Complex to implement — requires significant technical integration work</li>
+            <li>Less consumer-facing polish — health plans often invest in additional front-end design</li>
+            <li>Narrow provider portal — focused on data exchange, not transactional workflows (prior auth, claims, remittance)</li>
+            <li>Early in scale story — strong technical credibility, limited enterprise deployment evidence</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win-box">
+        <div class="win-box-title">How to win against b.well</div>
+        <p>b.well wins with CTOs building infrastructure for the long term. Navigate Portals wins with buyers who need a configurable, payer-specific portal experience that is live and productive now, not after 18 months of FHIR plumbing. Redirect to business outcomes: time-to-market, member satisfaction, and provider adoption. Highlight that mPulse's portal suite comes with engagement infrastructure already integrated — whereas b.well requires health plans to source or build those layers separately. The competitive frame: b.well is a data layer; mPulse Navigate is a complete operating system for payer-member-provider digital engagement.</p>
+      </div>
+    </div>
+
+    <!-- SOFTHEON -->
+    <div id="panel-softheon" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-enroll" style="font-size:18px; font-weight:700;">So</div>
+        <div>
+          <div class="section-title">Softheon</div>
+          <div class="section-subtitle">Enrollment + Billing Platform · Private, 25yr history · Stony Brook, NY</div>
+        </div>
+      </div>
+
+      <div class="overview-row">
+        <span class="overview-chip"><strong>Founded:</strong> 2000</span>
+        <span class="overview-chip"><strong>Plans served:</strong> 100+</span>
+        <span class="overview-chip"><strong>Members connected:</strong> ~10M</span>
+        <span class="overview-chip"><strong>Recognition:</strong> TIME Top HealthTech 2025</span>
+      </div>
+
+      <div style="background:#FFF8EE; border:1px solid #f5d08a; border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.25rem; font-size:13.5px; color:#5a3a0a; line-height:1.65;">
+        <strong>How Softheon positions itself:</strong> All-in-one operational excellence for ACA and adjacent markets — shopping, enrollment, billing, reconciliation, and renewal in a single platform. Emphasizes ACA Day 1 regulatory history, BPaaS model for plans that want to outsource operational complexity alongside software.
+      </div>
+
+      <div class="comp-grid">
+        <div>
+          <div class="comp-section-label label-strong">Where Softheon is strong</div>
+          <ul class="bullet-list">
+            <li>ACA regulatory depth — in market since ACA Day 1, unmatched CMS/SBM institutional knowledge</li>
+            <li>End-to-end enrollment and billing — shopping, enrollment, APTC reconciliation, renewal in one system</li>
+            <li>ICHRA capability — one of the more mature solutions in a fast-growing market</li>
+            <li>BPaaS model — business process layer for plans that want outsourced operational support</li>
+            <li>Phase III EDE — early partner, allowing fully branded enrollment without HealthCare.gov redirect</li>
+          </ul>
+        </div>
+        <div>
+          <div class="comp-section-label label-weak">Where Softheon is weak</div>
+          <ul class="bullet-list">
+            <li>Member engagement gap — no outreach, proactive communications, or care gap tools</li>
+            <li>Less differentiated member UX — functional and compliant, not consumer-grade</li>
+            <li>No post-enrollment member portal — plans must stitch together Softheon with a portal vendor</li>
+            <li>Enterprise complexity — may be over-scaled for regional or smaller plans</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win-box">
+        <div class="win-box-title">How to win against Softheon</div>
+        <p>Lead with integration: Navigate Enroll sits inside the same mPulse platform as the member portal, engagement, and analytics — enrollment data feeds member communications, renewal campaigns feed back into the portal, and health plan staff see one unified picture of the member lifecycle. The specific competitive frame: "Softheon gets members enrolled; mPulse keeps them engaged, retained, and healthy." For BPaaS-oriented buyers, highlight mPulse's operational services capability as a comparable alternative.</p>
+      </div>
+    </div>
+
+    <!-- HEALTHSHERPA -->
+    <div id="panel-healthsherpa" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-enroll" style="font-size:18px; font-weight:700;">HS</div>
+        <div>
+          <div class="section-title">HealthSherpa</div>
+          <div class="section-subtitle">Broker-Centric ACA Enrollment · Private · San Francisco, CA</div>
+        </div>
+      </div>
+
+      <div class="overview-row">
+        <span class="overview-chip"><strong>Founded:</strong> 2013</span>
+        <span class="overview-chip"><strong>Agents on platform:</strong> 35,000+</span>
+        <span class="overview-chip"><strong>Position:</strong> Largest ACA broker platform</span>
+        <span class="overview-chip"><strong>Model:</strong> Free to agents</span>
+      </div>
+
+      <div style="background:#FFF8EE; border:1px solid #f5d08a; border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.25rem; font-size:13.5px; color:#5a3a0a; line-height:1.65;">
+        <strong>How HealthSherpa positions itself:</strong> Speed, simplicity, and broker productivity. Applications complete in ~7 minutes vs 15+ on HealthCare.gov. Free to agents. Comprehensive CRM for ACA book-of-business management. For health plans: white-label EDE-enabled shopping site and broker portal deployable in weeks.
+      </div>
+
+      <div class="comp-grid">
+        <div>
+          <div class="comp-section-label label-strong">Where HealthSherpa is strong</div>
+          <ul class="bullet-list">
+            <li>Broker network moat — 35,000+ agents provides immediate distribution reach for contracting plans</li>
+            <li>EDE leadership — first CMS-approved EDE partner, most enrollment traffic</li>
+            <li>Speed-to-market — white-label EDE deployment takes weeks, not months</li>
+            <li>Free for agents — zero-cost model eliminates adoption barrier</li>
+            <li>SBM expansion — Georgia fully integrated as of 2025</li>
+          </ul>
+        </div>
+        <div>
+          <div class="comp-section-label label-weak">Where HealthSherpa is weak</div>
+          <ul class="bullet-list">
+            <li>Narrow to broker-assisted channel — direct-to-consumer, group enrollment, and Medicare Advantage less developed</li>
+            <li>No billing or reconciliation — premium billing and APTC must be sourced separately</li>
+            <li>No post-enrollment engagement — scope ends at enrollment</li>
+            <li>Limited plan-side configurability — designed around broker workflows, not health plan control</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win-box">
+        <div class="win-box-title">How to win against HealthSherpa</div>
+        <p>HealthSherpa excels at broker-channel distribution; Navigate Enroll provides the full enrollment-to-engagement lifecycle. For plans relying on broker distribution, acknowledge HealthSherpa's agent network strength — then show that Navigate Enroll's broker portal is purpose-built to work alongside the broader platform. The question to ask: "After your broker gets a member enrolled, what happens to that relationship? How do you retain them, engage them, and close their care gaps?" Navigate Enroll has an answer; HealthSherpa does not.</p>
+      </div>
+    </div>
+
+    <!-- MONGOOSE -->
+    <div id="panel-mongoose" class="panel">
+      <div class="section-head">
+        <div class="section-icon" style="background:#FCE4EC; color:#880E4F; font-size:18px; font-weight:700; width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center;">Mo</div>
+        <div>
+          <div class="section-title">Mongoose AI</div>
+          <div class="section-subtitle">Emerging AI-Native Experience Layer · Seed (May 2026) · Founded by Mark Nathan (ex-Zipari CEO)</div>
+        </div>
+      </div>
+
+      <div style="background:#FCE4EC; border:1px solid #f5b8cc; border-radius:10px; padding:0.85rem 1.25rem; margin-bottom:1rem; font-size:13px; color:#880E4F;">
+        <strong>⚠ Strategic alert:</strong> Mongoose was founded by Mark Nathan, the founder and former CEO of Zipari — the company mPulse acquired in 2024 whose portal technology underpins Navigate Portals. Mongoose has an active win at <strong>Sentara Health Plans</strong>. mPulse has more direct intelligence on their approach than any other competitor.
+      </div>
+
+      <div style="background:#F8F0FF; border:1px solid #d8c0f0; border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.25rem; font-size:13.5px; color:#3a0a5a; line-height:1.65;">
+        <strong>How Mongoose positions itself:</strong> "The agent-driven experience layer for payers." Positions AI agents as the primary interface — not a portal. Core claim: every health plan interaction involves back-office work that AI agents can execute end-to-end. Flagship example: member says "I had a baby," and Mongoose handles enrollment updates, new ID cards, PCP selection, and benefits adjustments automatically. Deliberately challenges the portal model: <em>"No calls. No portals."</em>
+      </div>
+
+      <div class="comp-grid">
+        <div>
+          <div class="comp-section-label label-strong">Where Mongoose is strong</div>
+          <ul class="bullet-list">
+            <li>Founder pedigree — Mark Nathan built Zipari from scratch into an acquisition-ready business and knows payer CX inside out</li>
+            <li>Differentiated AI framing — AI agents as primary interface, not bolt-on features</li>
+            <li>Investor alignment — VVP re-investment (early Zipari backer); strategic cap table includes health plan CIOs</li>
+            <li>Early production customers — active deployments claimed at launch</li>
+          </ul>
+        </div>
+        <div>
+          <div class="comp-section-label label-weak">Where Mongoose is weak</div>
+          <ul class="bullet-list">
+            <li>Very early stage — seed-funded May 2026, no published enterprise customer base at scale</li>
+            <li>PHI governance unproven — AI agent governance in HIPAA/CMS environments needs real-world validation</li>
+            <li>No enrollment or billing capability</li>
+            <li>"No portals" message risks alienating plans whose members expect portal self-service</li>
+            <li>Customization-heavy model creates implementation debt (the same Zipari early-years risk)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win-box">
+        <div class="win-box-title">How to win against Mongoose — the Zipari playbook</div>
+        <p>mPulse owns the Zipari outcome. In their win at Sentara Health Plans, Mongoose secured the deal by promising deep, bespoke customization — the exact playbook Mark Nathan ran at Zipari in its early years. Zipari's early growth was built on client-specific customizations that created significant implementation debt, slowed product development, and limited scalability over time. That tension between customization promises and a productized platform is an inherent structural risk of the early-stage Mongoose model.</p>
+        <p style="margin-top:0.75rem;">Draw this contrast directly: mPulse Navigate is a mature, productized platform with a proven upgrade path and AI capabilities built on an infrastructure with years of production history. The question for any health plan evaluating Mongoose: can this vendor support your open enrollment in 2026? Your CMS reporting in 2027? Your 200,000-member Medicaid population today? mPulse can answer all of those; Mongoose cannot yet.</p>
+      </div>
+    </div>
+
+    <!-- MATRIX PORTALS -->
+    <div id="panel-matrix-portals" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-matrix">≋</div>
+        <div>
+          <div class="section-title">Navigate Portals — Capability Comparison</div>
+          <div class="section-subtitle">Navigate Portals vs. League, Availity, b.well · Internal use only</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:1rem; flex-wrap:wrap;">
+        <span class="rating r-navigate">Navigate</span>
+        <span class="rating r-strong">Strong</span>
+        <span class="rating r-adequate">Adequate</span>
+        <span class="rating r-weak">Weak</span>
+        <span class="rating r-absent">Absent</span>
+      </div>
+
+      <div class="comp-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Navigate Portals</th>
+              <th>League</th>
+              <th>Availity</th>
+              <th>b.well</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Member Self-Service Portal</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>Mobile App / Responsive UX</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>Provider Portal (Transactions)</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-weak">Weak</span></td></tr>
+            <tr><td>AI-Driven Personalization</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>FHIR / Interoperability</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-strong">Strong</span></td></tr>
+            <tr><td>Digital Quality Measures</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-strong">Strong</span></td></tr>
+            <tr><td>Care Gap Closing Tools</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-strong">Strong</span></td></tr>
+            <tr><td>Integrated Engagement / Outreach</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-weak">Weak</span></td></tr>
+            <tr><td>Enrollment / A&P Integration</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+            <tr><td>Health-Plan-Specific Configuration</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-weak">Weak</span></td></tr>
+            <tr><td>Multi-Payer Provider Network</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>Time-to-Value / Ease of Deploy</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-weak">Weak</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MATRIX ENROLL -->
+    <div id="panel-matrix-enroll" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-matrix">≋</div>
+        <div>
+          <div class="section-title">Navigate Enroll — Capability Comparison</div>
+          <div class="section-subtitle">Navigate Enroll vs. Softheon, HealthSherpa, Mongoose AI · Internal use only</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:1rem; flex-wrap:wrap;">
+        <span class="rating r-navigate">Navigate</span>
+        <span class="rating r-strong">Strong</span>
+        <span class="rating r-adequate">Adequate</span>
+        <span class="rating r-weak">Weak</span>
+        <span class="rating r-absent">Absent</span>
+      </div>
+
+      <div class="comp-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Navigate Enroll</th>
+              <th>Softheon</th>
+              <th>HealthSherpa</th>
+              <th>Mongoose AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ACA Marketplace / Phase III EDE</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+            <tr><td>Medicare Advantage Enrollment</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+            <tr><td>Premium Billing & Reconciliation</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+            <tr><td>Member Renewal Automation</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+            <tr><td>Broker / Agent Portal</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>Employer / Group Portal</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>ICHRA Support</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+            <tr><td>Direct-to-Consumer Enrollment</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+            <tr><td>Post-Enrollment Member Engagement</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>Integrated Member Portal</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-adequate">Adequate</span></td></tr>
+            <tr><td>AI-Driven Enrollment Assistance</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-adequate">Adequate</span></td><td><span class="rating r-weak">Weak</span></td><td><span class="rating r-strong">Strong</span></td></tr>
+            <tr><td>CMS Regulatory Compliance Depth</td><td><span class="rating r-navigate">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-weak">Weak</span></td></tr>
+            <tr><td>BPaaS / Operational Services</td><td><span class="rating r-navigate">Adequate</span></td><td><span class="rating r-strong">Strong</span></td><td><span class="rating r-absent">Absent</span></td><td><span class="rating r-absent">Absent</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STRATEGY -->
+    <div id="panel-strategy" class="panel">
+      <div class="section-head">
+        <div class="section-icon icon-strategy">▲</div>
+        <div>
+          <div class="section-title">Strategy & Messaging</div>
+          <div class="section-subtitle">Positioning by buyer type, proof points to develop, and official positioning statements</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem;">
+        <div style="font-size:14px; font-weight:600; margin-bottom:0.75rem;">Lead by buyer persona</div>
+        <div class="buyer-grid">
+          <div class="strategy-card">
+            <h3>CTO / Technology Buyer</h3>
+            <p>Lead with b.well for FHIR comparison, Mongoose for AI architecture. Position mPulse as the platform that combines technical modernity with proven production scale. Redirect from pure architecture debates to live deployments, compliance track record, and reduced integration complexity.</p>
+          </div>
+          <div class="strategy-card">
+            <h3>VP of Member Experience / Product</h3>
+            <p>Lead with League for UX and engagement comparison. Emphasize Navigate Portals delivers consumer-grade experiences with operational depth League lacks on provider side, and enrollment integration League lacks entirely. Use client testimonials and engagement metrics.</p>
+          </div>
+          <div class="strategy-card">
+            <h3>VP of Sales / Distribution</h3>
+            <p>Lead with HealthSherpa for broker channel comparison. Acknowledge HealthSherpa's agent network strength, then show that Navigate Enroll's broker portal extends into the member engagement lifecycle that HealthSherpa cannot touch.</p>
+          </div>
+          <div class="strategy-card">
+            <h3>CFO / Operations</h3>
+            <p>Lead with Softheon for operational depth. Highlight billing integration, APTC reconciliation accuracy, and the total cost of a fragmented stack. The CFO question: do the savings from consolidating onto Navigate justify the transition cost?</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem;">
+        <div style="font-size:14px; font-weight:600; margin-bottom:0.75rem;">Key proof points to develop</div>
+        <div class="proof-list">
+          <div class="proof-item">
+            <div class="proof-item-title">Member engagement lift</div>
+            <div class="proof-item-desc">Before/after data on portal adoption, self-service rates, and call center deflection for clients who migrated to Navigate from a competitor.</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-item-title">Time-to-market case studies</div>
+            <div class="proof-item-desc">Implementation timelines for Navigate Portals and Enroll vs. industry averages.</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-item-title">Enrollment accuracy</div>
+            <div class="proof-item-desc">APTC reconciliation accuracy metrics and resulting revenue impact. (Softheon has published a 2.5% improvement example — mPulse should have comparable data.)</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-item-title">Retention & renewal rates</div>
+            <div class="proof-item-desc">Member retention data attributable to Navigate Enroll's renewal automation vs. industry average churn.</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-item-title">Provider portal adoption</div>
+            <div class="proof-item-desc">Provider portal activation and usage rates — critical counter-narrative against Availity's network scale claim.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:0.75rem;">Official positioning statements</div>
+        <div class="pos-statement">
+          <div class="pos-label">Navigate Portals</div>
+          <p>For health plans seeking a differentiated digital member and provider experience, Navigate Portals is the only integrated portal suite built exclusively for payers that combines member self-service, provider tools, and the engagement infrastructure to drive action — not just access. Unlike League, which requires health plans to build their experience from scratch on a consumer CX platform, Navigate Portals delivers out-of-the-box payer-specific depth with proven time-to-value.</p>
+        </div>
+        <div class="pos-statement">
+          <div class="pos-label">Navigate Enroll</div>
+          <p>For health plans seeking to grow and retain membership across ACA, Medicare Advantage, and commercial lines, Navigate Enroll is the only enrollment and billing platform that connects acquisition to engagement in a single system. Unlike Softheon, which excels at enrollment operations but ends at the front door, Navigate Enroll integrates with the full mPulse member lifecycle — turning every enrollment into the start of a relationship, not just a transaction.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('visible');
+  btn.classList.add('active');
+  document.querySelector('.main').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
